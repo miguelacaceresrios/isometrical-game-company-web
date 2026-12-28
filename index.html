@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Isometrical Game Company</title>
+  <meta name="description" content="Estudio pequeño de videojuegos. Hacemos juegos sencillos para comunidades, armados pieza por pieza.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Isometrical Game Company">
+  <meta property="og:description" content="Estudio pequeño de videojuegos. Hacemos juegos sencillos para comunidades, armados pieza por pieza.">
+  <meta property="og:locale" content="es_CO">
+  <meta name="theme-color" content="#000000">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/site.css">
+  <script src="js/games.js"></script>
+</head>
+<body>
+  <a class="skip" href="#juegos">Ir a los juegos</a>
+  <div class="page">
+    <header class="top">
+      <p class="brand">Isometrical Game Company</p>
+      <nav aria-label="Principal">
+        <a href="#juegos">Juegos</a>
+        <a href="#estudio">Estudio</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+    </header>
+
+    <main>
+      <h1>Mundos pequeños, armados pieza por pieza.</h1>
+
+      <section class="games" id="juegos" aria-label="Juegos">
+        <div class="tabs">
+          <a class="tab" id="tab-boundry" href="#boundry">BOUNDRY</a>
+          <a class="tab" id="tab-loopline" href="#loopline">Loopline</a>
+          <a class="tab" id="tab-suckers-prize" href="#suckers-prize">Sucker’s Prize</a>
+        </div>
+
+        <div class="game is-active" id="boundry">
+          <svg class="model" viewBox="40 30 680 480" role="img" aria-label="Maqueta de una mesa de pinball con una pieza encendida" fill="none" stroke="#fff" stroke-width="1.4" stroke-linejoin="round">
+          <g transform="matrix(.866 .5 0 1 59 280)"><rect width="300" height="46" fill="#0d0d0d"/><path d="M20 23H280" opacity=".35"/></g>
+          <g transform="matrix(.866 -.5 0 1 319 430)"><rect width="440" height="46" fill="#161616"/><path d="M20 23H420" opacity=".35"/></g>
+          <g transform="matrix(.866 .5 -.866 .5 440 60)">
+          <rect width="300" height="440" fill="#050505"/>
+          <path d="M50 0V440M100 0V440M150 0V440M200 0V440M250 0V440M0 55H300M0 110H300M0 165H300M0 220H300M0 275H300M0 330H300M0 385H300" opacity=".16"/>
+          <path d="M14 330V70Q14 14 70 14H230Q286 14 286 70V426M14 330L92 384M262 426V330L196 384" stroke-width="3"/>
+          <path d="M96 388L140 404M192 388L150 404" stroke-width="7" stroke-linecap="round"/>
+          <circle cx="150" cy="300" r="9" fill="#fff"/>
+          <path d="M150 288Q170 220 205 196" stroke-dasharray="3 7" opacity=".7"/>
+          </g>
+          <g fill="#0d0d0d"><path d="M318 162v-26a26 15 0 0 1 52 0v26a26 15 0 0 1-52 0z"/><ellipse cx="344" cy="136" rx="26" ry="15"/><path d="M456 176v-26a26 15 0 0 1 52 0v26a26 15 0 0 1-52 0z"/><ellipse cx="482" cy="150" rx="26" ry="15"/></g>
+          <g stroke="currentColor" stroke-width="2.4" fill="#0d0d0d"><path d="M402 236v-34a34 20 0 0 1 68 0v34a34 20 0 0 1-68 0z"/><ellipse cx="436" cy="202" rx="34" ry="20" fill="currentColor"/><ellipse class="pulse" cx="436" cy="238" rx="56" ry="32" fill="none" opacity=".55"/><ellipse class="pulse pulse--late" cx="436" cy="238" rx="80" ry="46" fill="none" opacity=".25"/></g>
+          </svg>
+          <div class="game-text">
+            <p class="game-state">Prototipo v0.4</p>
+            <h2>BOUNDRY</h2>
+            <p>Pinball y roguelite. El tablero lo construyes tú en cada partida, mientras un enemigo intenta apagar tus piezas. Tus puntos son tu daño.</p>
+            <a class="button" href="https://github.com/miguelacaceresrios/BOUNDRY" aria-label="Ver el proyecto BOUNDRY">Ver el proyecto</a>
+          </div>
+        </div>
+
+        <div class="game" id="loopline">
+          <svg class="model" viewBox="30 36 680 500" role="img" aria-label="Maqueta de un vagón abierto con cuatro personajes" fill="none" stroke="#fff" stroke-width="1.4" stroke-linejoin="round">
+          <g transform="matrix(.866 .5 0 1 180 50)"><rect width="460" height="150" fill="#0a0a0a"/><g fill="#000"><rect x="24" y="28" width="86" height="58"/><rect x="134" y="28" width="86" height="58"/><rect x="354" y="28" width="86" height="58"/></g><rect x="244" y="28" width="86" height="58" fill="currentColor" stroke="currentColor"/><path d="M0 14H460" opacity=".4"/></g>
+          <g transform="matrix(-.866 .5 0 1 180 50)"><rect width="150" height="150" fill="#141414"/><path d="M46 150V34H104V150"/><rect x="58" y="46" width="34" height="40"/></g>
+          <g transform="matrix(.866 .5 -.866 .5 180 200)"><rect width="460" height="150" fill="#050505"/><path d="M0 60H460M0 118H460" opacity=".2"/><path class="pulse" d="M250 50H340L370 150H240Z" fill="currentColor" stroke="none" opacity=".22"/></g>
+          <g transform="matrix(.866 .5 0 1 50 275)"><rect width="460" height="18" fill="#0d0d0d"/></g>
+          <g transform="matrix(.866 -.5 0 1 448 505)"><rect width="150" height="18" fill="#161616"/></g>
+          <g fill="#111"><path d="M206 184l78 45-34 20-78-45zM172 204l78 45v24l-78-45zM250 249l34-20v24l-34 20z"/><path d="M432 314l78 45-34 20-78-45zM398 334l78 45v24l-78-45zM476 379l34-20v24l-34 20z"/></g>
+          <g fill="#fff" stroke="none"><circle cx="196" cy="262" r="8"/><path d="M187 298v-18a9 9 0 0 1 18 0v18a9 5 0 0 1-18 0z"/><circle cx="270" cy="318" r="8"/><path d="M261 354v-18a9 9 0 0 1 18 0v18a9 5 0 0 1-18 0z"/><circle cx="352" cy="300" r="8"/><path d="M343 336v-18a9 9 0 0 1 18 0v18a9 5 0 0 1-18 0z"/><circle cx="398" cy="404" r="8"/><path d="M389 440v-18a9 9 0 0 1 18 0v18a9 5 0 0 1-18 0z"/></g>
+          </svg>
+          <div class="game-text">
+            <p class="game-state">En diseño</p>
+            <h2>Loopline</h2>
+            <p>Shooter cooperativo en un tren que no termina nunca. Cuatro personajes, cuatro historias y vagones que se repiten sin ser iguales.</p>
+            <a class="button" href="https://github.com/miguelacaceresrios/Loopline" aria-label="Ver el proyecto Loopline">Ver el proyecto</a>
+          </div>
+        </div>
+
+        <div class="game" id="suckers-prize">
+          <svg class="model" viewBox="40 0 680 530" role="img" aria-label="Maqueta de un puesto de feria con una rueda de premios" fill="none" stroke="#fff" stroke-width="1.4" stroke-linejoin="round">
+          <g transform="matrix(.866 .5 0 1 380 10)"><rect width="300" height="190" fill="#0a0a0a"/><circle cx="150" cy="95" r="76" fill="#000"/><path d="M150 95L150 19A76 76 0 0 1 203.700 41.300Z" fill="currentColor" stroke="currentColor"/><path d="M150 19V171M74 95H226M96.300 41.300L203.700 148.700M203.700 41.300L96.300 148.700"/><circle cx="150" cy="95" r="12" fill="#fff"/><path d="M142 8h16l-8 18z" fill="#fff"/></g>
+          <g transform="matrix(-.866 .5 0 1 380 10)"><rect width="300" height="190" fill="#141414"/><path d="M30 70H270M30 130H270"/><g fill="#000"><rect x="48" y="38" width="28" height="32"/><circle cx="122" cy="55" r="15"/><path d="M164 70l18-34 18 34z"/><rect x="226" y="42" width="24" height="28"/><circle cx="62" cy="116" r="14"/><rect x="104" y="96" width="34" height="34"/><path d="M226 130l16-32 16 32z"/></g><circle class="pulse" cx="182" cy="114" r="16" fill="currentColor" stroke="currentColor"/></g>
+          <g transform="matrix(.866 .5 -.866 .5 380 200)"><rect width="300" height="300" fill="#050505"/><path d="M75 0V300M150 0V300M225 0V300M0 75H300M0 150H300M0 225H300" opacity=".16"/></g>
+          <g fill="#111"><path d="M380 330l130 75-52 30-130-75z"/><path d="M328 360l130 75v44l-130-75z"/><path d="M458 435l52-30v44l-52 30z"/></g>
+          <g fill="#fff" stroke="none"><ellipse cx="404" cy="372" rx="13" ry="7"/><ellipse cx="404" cy="367" rx="13" ry="7" fill="currentColor"/></g>
+          </svg>
+          <div class="game-text">
+            <p class="game-state">En diseño</p>
+            <h2>Sucker’s Prize</h2>
+            <p>Una feria, apuestas y minijuegos. Detrás de los premios está la historia de alguien que no sabe cuándo dejar de jugar.</p>
+            <a class="button" href="https://github.com/miguelacaceresrios/Sucker-s-Prize" aria-label="Ver el proyecto Sucker’s Prize">Ver el proyecto</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="studio" id="estudio">
+        <h2>Un estudio pequeño que también enseña</h2>
+        <div>
+          <p>Hacemos juegos sencillos para comunidades. Somos un grupo de amigos: quien sabe algo se lo enseña al resto, y todos trabajamos en juegos de verdad.</p>
+          <p>La otra mitad de Isometrical hace software para negocios. <a href="https://www.isometricaldigitalsolutions.com">Conoce Digital Solutions</a></p>
+        </div>
+      </section>
+
+      <section class="contact" id="contacto">
+        <h2>¿Quieres un juego para tu comunidad?</h2>
+        <a class="button button--line" href="mailto:isometricaldevteam@gmail.com">Escríbenos</a>
+      </section>
+    </main>
+
+    <div class="waves" aria-hidden="true">
+      <svg class="wave" viewBox="0 0 2880 400" preserveAspectRatio="none">
+        <path d="M0 200C240 120 480 120 720 200S1200 280 1440 200 1920 120 2160 200 2640 280 2880 200V400H0Z" fill="#fff" fill-opacity=".05"/>
+        <path d="M0 200C240 120 480 120 720 200S1200 280 1440 200 1920 120 2160 200 2640 280 2880 200" fill="none" stroke="#fff" stroke-opacity=".4" stroke-width="1.2" vector-effect="non-scaling-stroke"/>
+      </svg>
+      <svg class="wave wave--back" viewBox="0 0 2880 400" preserveAspectRatio="none">
+        <path d="M0 230C240 300 480 300 720 230S1200 160 1440 230 1920 300 2160 230 2640 160 2880 230" fill="none" stroke="currentColor" stroke-opacity=".6" stroke-width="1.2" vector-effect="non-scaling-stroke"/>
+      </svg>
+    </div>
+  </div>
+</body>
+</html>

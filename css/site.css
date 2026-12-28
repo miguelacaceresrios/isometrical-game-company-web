@@ -1,0 +1,293 @@
+/* Fuentes alojadas aquí mismo. Licencias en fonts/OFL-*.txt */
+@font-face {
+  font-family: Inter;
+  font-weight: 300 600;
+  font-display: swap;
+  src: url('../fonts/inter-latin.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: Michroma;
+  font-display: swap;
+  src: url('../fonts/michroma-latin.woff2') format('woff2');
+}
+
+/* Toda la página es blanco sobre negro. El único color es la luz del juego
+   elegido: --light tiñe su pieza encendida, su pestaña y una de las olas. */
+:root {
+  --light: #ff4f8b;
+  --soft: #cfcfcf;
+  --glide: cubic-bezier(.22, .61, .36, 1);
+}
+
+#boundry, [data-game='boundry'], [href='#boundry'] { --light: #ff4f8b; }
+#loopline, [data-game='loopline'], [href='#loopline'] { --light: #ffb84d; }
+#suckers-prize, [data-game='suckers-prize'], [href='#suckers-prize'] { --light: #5cffa1; }
+
+*, ::before, ::after { box-sizing: border-box; }
+
+html {
+  background: #000;
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  color: #fff;
+  font: 300 18px/1.6 Inter, system-ui, sans-serif;
+}
+
+h1, h2, p { margin: 0; }
+
+h1, h2 {
+  font-weight: 300;
+  letter-spacing: -.02em;
+  text-wrap: balance;
+}
+
+h1 {
+  max-width: 17ch;
+  font-size: clamp(40px, 5.6vw, 76px);
+  line-height: 1.04;
+}
+
+h2 {
+  font-size: clamp(30px, 3.4vw, 44px);
+  line-height: 1.12;
+}
+
+a { color: inherit; }
+a:hover { color: var(--soft); }
+
+:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 6px;
+}
+
+.page {
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+  padding-bottom: 230px;
+}
+
+.top, main {
+  max-width: 1120px;
+  margin-inline: auto;
+  padding-inline: 24px;
+}
+
+.skip {
+  position: absolute;
+  top: 8px;
+  left: 16px;
+  z-index: 2;
+  padding: 10px 16px;
+  background: #fff;
+  color: #000;
+  transform: translateY(-200%);
+}
+
+.skip:focus { transform: none; }
+
+/* Encabezado */
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 40px;
+  padding-top: 40px;
+}
+
+.brand {
+  font: 400 clamp(17px, 2.3vw, 30px)/1.2 Michroma, sans-serif;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+}
+
+.top nav {
+  display: flex;
+  gap: 28px;
+  font-size: 16px;
+  font-weight: 400;
+}
+
+.top nav a {
+  padding: 10px 0;
+  text-decoration: none;
+}
+
+main { padding-top: 56px; }
+
+/* Juegos */
+.games {
+  margin-top: 56px;
+  scroll-margin-top: 24px;
+}
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 44px;
+}
+
+.tab {
+  padding: 10px 0;
+  border-bottom: 2px solid transparent;
+  color: #9e9e9e;
+  font-size: 19px;
+  font-weight: 500;
+  line-height: 1.3;
+  text-decoration: none;
+  transition: color .2s, border-color .2s;
+}
+
+.tab:hover { color: #fff; }
+
+.tab[aria-selected='true'] {
+  border-color: var(--light);
+  color: #fff;
+}
+
+.game {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 24px 48px;
+  margin-top: 24px;
+}
+
+.js .game:not(.is-active) { display: none; }
+.js .game { animation: rise .5s var(--glide); }
+
+.model {
+  flex: 1.6 1 480px;
+  min-width: 0;
+  max-width: 100%;
+  aspect-ratio: 4 / 3; /* la misma caja para las tres: al cambiar de juego la página no salta */
+  color: var(--light);
+}
+
+.game-text {
+  flex: 1 1 300px;
+  min-width: 0;
+  color: var(--soft);
+}
+
+.game-text h2 {
+  margin: 8px 0 14px;
+  color: #fff;
+  font-size: 40px;
+}
+
+.game-text p { max-width: 44ch; }
+
+.game-text .game-state {
+  color: var(--light);
+  font-weight: 500;
+}
+
+.pulse { animation: breathe 3.6s ease-in-out infinite alternate; }
+.pulse--late { animation-delay: .6s; }
+
+.button {
+  display: inline-block;
+  margin-top: 24px;
+  padding: 12px 22px;
+  border: 1px solid #fff;
+  border-radius: 6px;
+  background: #fff;
+  color: #000;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.button:hover {
+  border-color: var(--soft);
+  background: var(--soft);
+  color: #000;
+}
+
+.button--line {
+  margin-top: 0;
+  border-color: #8c8c8c;
+  background: none;
+  color: #fff;
+  font-weight: 500;
+}
+
+/* Estudio y contacto */
+.studio, .contact {
+  margin-top: 96px;
+  scroll-margin-top: 40px;
+}
+
+.studio {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
+  gap: 24px 48px;
+}
+
+.studio p {
+  max-width: 54ch;
+  color: var(--soft);
+}
+
+.studio p + p { margin-top: 16px; }
+
+.contact {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px 48px;
+}
+
+.lead {
+  margin-top: 20px;
+  color: var(--soft);
+}
+
+/* Olas: dos ondas iguales seguidas, así el ciclo no se nota al repetir */
+.waves {
+  position: absolute;
+  inset: auto 0 0;
+  height: 230px;
+  overflow: hidden;
+  color: var(--light);
+  pointer-events: none;
+  transition: color .5s;
+}
+
+.wave {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 200%;
+  height: 100%;
+  animation: drift 60s linear infinite;
+}
+
+.wave--back {
+  animation-duration: 84s;
+  animation-direction: reverse;
+}
+
+@keyframes drift { to { transform: translateX(-50%); } }
+@keyframes rise { from { opacity: .2; transform: translateY(14px); } }
+@keyframes breathe { to { opacity: 1; } }
+
+@media (max-width: 480px) {
+  .tabs { gap: 8px 26px; }
+  .tab { font-size: 17px; }
+  .studio, .contact { margin-top: 72px; }
+}
+
+/* Sin JavaScript no hay pestañas: las tres maquetas van seguidas */
+html:not(.js) .game { margin-top: 48px; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, ::before, ::after { animation: none !important; transition: none !important; }
+}

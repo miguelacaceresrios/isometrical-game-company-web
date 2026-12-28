@@ -1,0 +1,6 @@
+tests
+docs
+playwright.config.mjs
+package.json
+package-lock.json
+README.md
