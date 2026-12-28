@@ -1,21 +1,30 @@
-﻿name: Notificar Discord al hacer Push
+name: Notificar Discord al hacer Push
 
 on:
   push:
-    branches: [ "master" ]
+    branches: [master]
+
+permissions: {}
 
 jobs:
   notify-discord:
     runs-on: ubuntu-latest
     steps:
+      # Los datos del commit entran como variables y jq arma el JSON: así un mensaje
+      # con comillas no rompe el aviso ni puede ejecutar nada.
       - name: Enviar mensaje a Discord
         env:
           DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK_ISO_WEB }}
+          REPO: ${{ github.repository }}
+          ACTOR: ${{ github.actor }}
+          MESSAGE: ${{ github.event.head_commit.message }}
+          URL: ${{ github.event.head_commit.url }}
         run: |
           if [ -z "$DISCORD_WEBHOOK" ]; then
-            echo "⚠️ El secreto DISCORD_WEBHOOK_ISO_WEB no está configurado. Saltando notificación."
+            echo "El secreto DISCORD_WEBHOOK_ISO_WEB no está configurado. No se envía el aviso."
             exit 0
           fi
-          curl -X POST -H "Content-Type: application/json" \
-            -d "{\"content\": \"🔔 **Nuevo push en el repositorio**\n📁 Repo: ${{ github.repository }}\n👤 Autor: ${{ github.actor }}\n💬 Mensaje: ${{ github.event.head_commit.message }}\n🔗 Ver cambios: ${{ github.event.head_commit.url }}\"}" \
-            "$DISCORD_WEBHOOK"
+          jq -n '{
+            content: "🔔 **Nuevo push en el repositorio**\n📁 Repo: \(env.REPO)\n👤 Autor: \(env.ACTOR)\n💬 Mensaje: \(env.MESSAGE)\n🔗 Ver cambios: \(env.URL)"[:2000],
+            allowed_mentions: { parse: [] }
+          }' | curl --fail --silent --show-error -H "Content-Type: application/json" -d @- "$DISCORD_WEBHOOK"
